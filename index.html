@@ -58,7 +58,11 @@ const festivals = [
 {e:"🪔",m:"OCT–NOV",n:"Diwali & After",d:"Post-Diwali rally — the big one",s:"BULLISH",y:["2023 Nov 12","2024 Oct 31–Nov 1","2024 rally Post-Diwali","2025 Oct 20–21"]},
 {e:"🌅",m:"OCT–NOV",n:"Chhath Puja",d:"Two years in — observing",s:"OBSERVING",y:["2024 Nov 7","2025 Oct 27–28"]}
 ];
-const actualEventResults = [];
+const actualEventResults = [
+["Makar Sankranti","15-Jan-2023","13-Jan-2023","+0.551%","16-Jan-2023","−0.344%"],
+["Makar Sankranti","14-Jan-2025","13-Jan-2025","−1.475%","15-Jan-2025","+0.551%"],
+["Makar Sankranti","14-Jan-2026","13-Jan-2026","−0.225%","16-Jan-2026","−0.147%"]
+];
 const colors={BEARISH:"#ff6478",BULLISH:"#35d6a0",OBSERVING:"#f2c46d"};
 const counts=festivals.reduce((o,f)=>(o[f.s]=(o[f.s]||0)+1,o),{});
 document.getElementById("kpis").innerHTML=[
@@ -93,9 +97,10 @@ document.getElementById("csvBtn").onclick=()=>{const rows=[["Festival","Month","
 document.getElementById("scanner").innerHTML='<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><div><b style="color:var(--red)">Bearish watchlist: '+festivals.filter(f=>f.s==="BEARISH").length+'</b><span style="color:var(--muted)"> · </span><b style="color:var(--green)">Bullish watchlist: '+festivals.filter(f=>f.s==="BULLISH").length+'</b><p style="font-size:10px;color:var(--muted);margin:7px 0 0">This scanner sorts the existing manual labels only. It does not forecast future market direction.</p></div><div style="display:flex;gap:8px"><button class="btn" onclick="document.getElementById(\'biasFilter\').value=\'BEARISH\';render()">Bearish events</button><button class="btn" onclick="document.getElementById(\'biasFilter\').value=\'BULLISH\';render()">Bullish events</button></div></div>';
 let detailCharts=[];
 function openModal(i){
- const f=festivals[i], row=actualEventResults.find(r=>r[0]===f.n);
- const metric=(date,ret)=>'<div class="detail-panel"><h4>'+date+'</h4><div style="font-size:25px;font-weight:900;color:'+(ret.startsWith('+')?'var(--green)':'var(--red)')+'">'+ret+'</div><div class="detail-note">Close-to-close return</div></div>';
- document.getElementById("detail").innerHTML='<div class="dialog-head"><div><div class="eyebrow">ACTUAL NIFTY 50 EVENT STUDY / '+f.m+'</div><h2>'+f.e+' '+f.n+'</h2><span class="pill '+f.s.toLowerCase()+'">'+f.s+'</span><p style="color:var(--muted);font-size:12px">'+f.d+'</p></div><button class="close" id="closeModal">✕</button></div><div class="years">'+f.y.map(y=>'<span class="yearchip">'+y+'</span>').join("")+'</div>'+(row?'<div class="detail-grid">'+metric('T−1 · '+row[2],row[3])+metric('T+1 · '+row[4],row[5])+'</div><p class="detail-note">Festival date: '+row[1]+'. T−1 is the last trading session before the festival; T+1 is the first trading session after it. T+1 return is measured from the last pre-festival close and includes the holiday gap.</p>':'<div class="detail-panel" style="margin-top:16px"><h4>ACTUAL NIFTY DATA</h4><p class="detail-note">No matching 2026 festival date is currently available in the uploaded NIFTY CSV for this event. Older-year chart values are not displayed as actual results.</p></div>');
+ const f=festivals[i], rows=actualEventResults.filter(r=>r[0]===f.n);
+ const chart=rows.length?'<div class="detail-panel" style="margin-top:16px"><h4>T−1 / T+1 RETURNS BY YEAR</h4><div style="display:grid;grid-template-columns:repeat('+rows.length+',minmax(0,1fr));gap:12px;margin-top:12px">'+rows.map(r=>'<div><b style="font-size:11px">'+r[1].slice(-4)+'</b><div style="display:flex;align-items:end;gap:5px;height:92px;margin:8px 0"><div title="T−1 '+r[3]+'" style="flex:1;height:'+Math.max(8,Math.abs(parseFloat(r[3]))/2*70)+'px;background:'+(r[3].startsWith('+')?'var(--green)':'var(--red)')+';border-radius:5px 5px 0 0"></div><div title="T+1 '+r[5]+'" style="flex:1;height:'+Math.max(8,Math.abs(parseFloat(r[5]))/2*70)+'px;background:'+(r[5].startsWith('+')?'var(--green)':'var(--red)')+';border-radius:5px 5px 0 0"></div></div><div style="font-size:10px;color:var(--muted)">T−1 <b style="color:'+(r[3].startsWith('+')?'var(--green)':'var(--red)')+'">'+r[3]+'</b></div><div style="font-size:10px;color:var(--muted)">T+1 <b style="color:'+(r[5].startsWith('+')?'var(--green)':'var(--red)')+'">'+r[5]+'</b></div></div>').join('')+'</div><div class="detail-note" style="margin-top:10px">Green = positive return · Red = negative return. Calculated from the uploaded NIFTY 50 daily close data.</div></div>':'<div class="detail-panel" style="margin-top:16px"><h4>ACTUAL NIFTY DATA</h4><p class="detail-note">Verified event-window returns are not yet mapped for this festival, so no chart is displayed rather than showing estimated values.</p></div>';
+ document.getElementById("detail").innerHTML='<div class="dialog-head"><div><div class="eyebrow">ACTUAL NIFTY 50 EVENT STUDY / '+f.m+'</div><h2>'+f.e+' '+f.n+'</h2><span class="pill '+f.s.toLowerCase()+'">'+f.s+'</span><p style="color:var(--muted);font-size:12px">'+f.d+'</p></div><button class="close" id="closeModal">✕</button></div><div class="years">'+f.y.map(y=>'<span class="yearchip">'+y+'</span>').join("")+'</div>'+chart;
+
  document.getElementById("modal").classList.add("show");document.getElementById("closeModal").onclick=closeModal;
 }
 function closeModal(){document.getElementById("modal").classList.remove("show")}
