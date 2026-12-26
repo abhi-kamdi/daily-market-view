@@ -58,11 +58,7 @@ const festivals = [
 {e:"🪔",m:"OCT–NOV",n:"Diwali & After",d:"Post-Diwali rally — the big one",s:"BULLISH",y:["2023 Nov 12","2024 Oct 31–Nov 1","2024 rally Post-Diwali","2025 Oct 20–21"]},
 {e:"🌅",m:"OCT–NOV",n:"Chhath Puja",d:"Two years in — observing",s:"OBSERVING",y:["2024 Nov 7","2025 Oct 27–28"]}
 ];
-const actualEventResults = [
-["Makar Sankranti","15-Jan-2023","13-Jan-2023","+0.551%","16-Jan-2023","−0.344%"],
-["Makar Sankranti","14-Jan-2025","13-Jan-2025","−1.475%","15-Jan-2025","+0.551%"],
-["Makar Sankranti","14-Jan-2026","13-Jan-2026","−0.225%","16-Jan-2026","−0.147%"]
-];
+const actualEventResults = [];
 const colors={BEARISH:"#ff6478",BULLISH:"#35d6a0",OBSERVING:"#f2c46d"};
 const counts=festivals.reduce((o,f)=>(o[f.s]=(o[f.s]||0)+1,o),{});
 document.getElementById("kpis").innerHTML=[
