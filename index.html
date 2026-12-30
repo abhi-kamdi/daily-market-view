@@ -118,6 +118,16 @@ body[data-theme="light"] .score:after{border-color:#b8893e22;box-shadow:0 0 0 12
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Compact, balanced mobile header */
+@media(max-width:600px){
+ header{padding:15px 16px 14px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ header .brand{font-size:15px;line-height:1.35;gap:7px;row-gap:7px}
+ header .brand-by{margin-left:0;padding:4px 9px 4px 5px;font-size:9px}
+ header .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+ header .toolbar button{flex:1;justify-content:center;min-height:42px;padding:9px 12px}
+ header .toolbar .theme-toggle{flex:0 1 auto;min-width:112px}
+}
 </style>
 </head>
 <body>
